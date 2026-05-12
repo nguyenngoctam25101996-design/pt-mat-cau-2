@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Học liệu tương tác - Lập phương trình mặt cầu</title>
+
+<!-- MathJax -->
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(to right,#eef4ff,#f8fbff);
+    color:#222;
+}
+
+header{
+    background:#1d4ed8;
+    color:white;
+    text-align:center;
+    padding:35px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+header h1{
+    margin:0;
+    font-size:38px;
+}
+
+header p{
+    margin-top:10px;
+    font-size:18px;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:30px 0;
+}
+
+.score-box{
+    background:white;
+    padding:20px;
+    border-radius:18px;
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+    color:#1d4ed8;
+    margin-bottom:30px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:25px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.question{
+    font-size:22px;
+    line-height:1.9;
+    margin-bottom:20px;
+}
+
+.option{
+    display:block;
+    width:100%;
+    text-align:left;
+    padding:15px;
+    margin:10px 0;
+    border:none;
+    border-radius:12px;
+    background:#dbeafe;
+    cursor:pointer;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.option:hover{
+    background:#bfdbfe;
+}
+
+.correct{
+    background:#22c55e !important;
+    color:white;
+}
+
+.wrong{
+    background:#ef4444 !important;
+    color:white;
+}
+
+.result{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.reset-box{
+    text-align:center;
+    margin-top:40px;
+}
+
+.reset-btn{
+    background:#f59e0b;
+    color:white;
+    border:none;
+    padding:16px 32px;
+    border-radius:12px;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.reset-btn:hover{
+    background:#d97706;
+}
+
+.footer{
+    text-align:center;
+    padding:30px;
+    color:#666;
+    font-size:16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HỌC LIỆU TƯƠNG TÁC TOÁN 12</h1>
+    <p>Thiết lập phương trình mặt cầu từ tâm và bán kính</p>
+</header>
+
+<div class="container">
+
+<div class="score-box">
+Điểm của bạn: <span id="score">0</span>/10
+</div>
+
+<!-- Câu 1 -->
+<div class="card">
+<div class="question">
+Câu 1. Mặt cầu có tâm \(I(1;2;3)\), bán kính \(R=2\) có phương trình là:
+</div>
+
+<button class="option" onclick="check(this,true,1)">
+A. \((x-1)^2+(y-2)^2+(z-3)^2=4\)
+</button>
+
+<button class="option" onclick="check(this,false,1)">
+B. \((x+1)^2+(y+2)^2+(z+3)^2=4\)
+</button>
+
+<button class="option" onclick="check(this,false,1)">
+C. \((x-1)^2+(y-2)^2+(z-3)^2=2\)
+</button>
+
+<button class="option" onclick="check(this,false,1)">
+D. \((x+1)^2+(y-2)^2+(z-3)^2=4\)
+</button>
+
+<div id="r1" class="result"></div>
+</div>
+
+<!-- Câu 2 -->
+<div class="card">
+<div class="question">
+Câu 2. Mặt cầu tâm \(I(-2;1;0)\), bán kính \(R=3\) có phương trình:
+</div>
+
+<button class="option" onclick="check(this,false,2)">
+A. \((x-2)^2+(y-1)^2+z^2=9\)
+</button>
+
+<button class="option" onclick="check(this,true,2)">
+B. \((x+2)^2+(y-1)^2+z^2=9\)
+</button>
+
+<button class="option" onclick="check(this,false,2)">
+C. \((x+2)^2+(y+1)^2+z^2=9\)
+</button>
+
+<button class="option" onclick="check(this,false,2)">
+D. \((x+2)^2+(y-1)^2+z^2=3\)
+</button>
+
+<div id="r2" class="result"></div>
+</div>
+
+<!-- Câu 3 -->
+<div class="card">
+<div class="question">
+Câu 3. Phương trình mặt cầu tâm \(I(0;0;0)\), bán kính \(R=5\) là:
+</div>
+
+<button class="option" onclick="check(this,false,3)">
+A. \(x^2+y^2+z^2=5\)
+</button>
+
+<button class="option" onclick="check(this,true,3)">
+B. \(x^2+y^2+z^2=25\)
+</button>
+
+<button class="option" onclick="check(this,false,3)">
+C. \(x^2+y^2+z^2=10\)
+</button>
+
+<button class="option" onclick="check(this,false,3)">
+D. \(x^2+y^2+z^2=50\)
+</button>
+
+<div id="r3" class="result"></div>
+</div>
+
+<!-- Câu 4 -->
+<div class="card">
+<div class="question">
+Câu 4. Mặt cầu tâm \(I(3;-1;2)\), bán kính \(R=1\) có phương trình:
+</div>
+
+<button class="option" onclick="check(this,true,4)">
+A. \((x-3)^2+(y+1)^2+(z-2)^2=1\)
+</button>
+
+<button class="option" onclick="check(this,false,4)">
+B. \((x+3)^2+(y-1)^2+(z+2)^2=1\)
+</button>
+
+<button class="option" onclick="check(this,false,4)">
+C. \((x-3)^2+(y+1)^2+(z-2)^2=2\)
+</button>
+
+<button class="option" onclick="check(this,false,4)">
+D. \((x-3)^2+(y-1)^2+(z-2)^2=1\)
+</button>
+
+<div id="r4" class="result"></div>
+</div>
+
+<!-- Câu 5 -->
+<div class="card">
+<div class="question">
+Câu 5. Mặt cầu tâm \(I(1;1;1)\), bán kính \(R=4\) có phương trình:
+</div>
+
+<button class="option" onclick="check(this,false,5)">
+A. \((x-1)^2+(y-1)^2+(z-1)^2=4\)
+</button>
+
+<button class="option" onclick="check(this,true,5)">
+B. \((x-1)^2+(y-1)^2+(z-1)^2=16\)
+</button>
+
+<button class="option" onclick="check(this,false,5)">
+C. \((x+1)^2+(y+1)^2+(z+1)^2=16\)
+</button>
+
+<button class="option" onclick="check(this,false,5)">
+D. \((x-1)^2+(y-1)^2+(z-1)^2=8\)
+</button>
+
+<div id="r5" class="result"></div>
+</div>
+
+<!-- Câu 6 -->
+<div class="card">
+<div class="question">
+Câu 6. Phương trình mặt cầu tâm \(I(-1;-2;3)\), bán kính \(R=2\):
+</div>
+
+<button class="option" onclick="check(this,true,6)">
+A. \((x+1)^2+(y+2)^2+(z-3)^2=4\)
+</button>
+
+<button class="option" onclick="check(this,false,6)">
+B. \((x-1)^2+(y-2)^2+(z+3)^2=4\)
+</button>
+
+<button class="option" onclick="check(this,false,6)">
+C. \((x+1)^2+(y+2)^2+(z-3)^2=2\)
+</button>
+
+<button class="option" onclick="check(this,false,6)">
+D. \((x+1)^2+(y-2)^2+(z-3)^2=4\)
+</button>
+
+<div id="r6" class="result"></div>
+</div>
+
+<!-- Câu 7 -->
+<div class="card">
+<div class="question">
+Câu 7. Mặt cầu tâm \(I(2;0;-1)\), bán kính \(R=5\) có phương trình:
+</div>
+
+<button class="option" onclick="check(this,false,7)">
+A. \((x-2)^2+y^2+(z+1)^2=5\)
+</button>
+
+<button class="option" onclick="check(this,true,7)">
+B. \((x-2)^2+y^2+(z+1)^2=25\)
+</button>
+
+<button class="option" onclick="check(this,false,7)">
+C. \((x+2)^2+y^2+(z-1)^2=25\)
+</button>
+
+<button class="option" onclick="check(this,false,7)">
+D. \((x-2)^2+y^2+(z-1)^2=25\)
+</button>
+
+<div id="r7" class="result"></div>
+</div>
+
+<!-- Câu 8 -->
+<div class="card">
+<div class="question">
+Câu 8. Phương trình mặt cầu tâm \(I(4;2;-3)\), bán kính \(R=3\):
+</div>
+
+<button class="option" onclick="check(this,false,8)">
+A. \((x+4)^2+(y+2)^2+(z-3)^2=9\)
+</button>
+
+<button class="option" onclick="check(this,true,8)">
+B. \((x-4)^2+(y-2)^2+(z+3)^2=9\)
+</button>
+
+<button class="option" onclick="check(this,false,8)">
+C. \((x-4)^2+(y-2)^2+(z+3)^2=3\)
+</button>
+
+<button class="option" onclick="check(this,false,8)">
+D. \((x-4)^2+(y+2)^2+(z-3)^2=9\)
+</button>
+
+<div id="r8" class="result"></div>
+</div>
+
+<!-- Câu 9 -->
+<div class="card">
+<div class="question">
+Câu 9. Mặt cầu tâm \(I(0;2;1)\), bán kính \(R=\sqrt5\) có phương trình:
+</div>
+
+<button class="option" onclick="check(this,true,9)">
+A. \(x^2+(y-2)^2+(z-1)^2=5\)
+</button>
+
+<button class="option" onclick="check(this,false,9)">
+B. \(x^2+(y+2)^2+(z+1)^2=5\)
+</button>
+
+<button class="option" onclick="check(this,false,9)">
+C. \(x^2+(y-2)^2+(z-1)^2=\sqrt5\)
+</button>
+
+<button class="option" onclick="check(this,false,9)">
+D. \(x^2+(y-2)^2+(z+1)^2=5\)
+</button>
+
+<div id="r9" class="result"></div>
+</div>
+
+<!-- Câu 10 -->
+<div class="card">
+<div class="question">
+Câu 10. Mặt cầu tâm \(I(-3;4;2)\), bán kính \(R=6\) có phương trình:
+</div>
+
+<button class="option" onclick="check(this,false,10)">
+A. \((x-3)^2+(y-4)^2+(z-2)^2=36\)
+</button>
+
+<button class="option" onclick="check(this,true,10)">
+B. \((x+3)^2+(y-4)^2+(z-2)^2=36\)
+</button>
+
+<button class="option" onclick="check(this,false,10)">
+C. \((x+3)^2+(y+4)^2+(z+2)^2=36\)
+</button>
+
+<button class="option" onclick="check(this,false,10)">
+D. \((x+3)^2+(y-4)^2+(z-2)^2=6\)
+</button>
+
+<div id="r10" class="result"></div>
+</div>
+
+<div class="reset-box">
+<button class="reset-btn" onclick="resetQuiz()">
+🔄 Làm lại bài
+</button>
+</div>
+
+</div>
+
+<div class="footer">
+Học liệu tương tác Toán 12 • Phương trình mặt cầu
+</div>
+
+<script>
+
+let score = 0;
+let answered = {};
+
+function check(button,correct,question){
+
+    if(answered[question]) return;
+
+    answered[question] = true;
+
+    let result = document.getElementById("r"+question);
+
+    if(correct){
+
+        button.classList.add("correct");
+
+        score += 1;
+
+        result.innerHTML = "✅ Chính xác!";
+
+    }else{
+
+        button.classList.add("wrong");
+
+        result.innerHTML = "❌ Chưa đúng!";
+    }
+
+    document.getElementById("score").innerText = score;
+}
+
+function resetQuiz(){
+
+    score = 0;
+    answered = {};
+
+    document.getElementById("score").innerText = 0;
+
+    let buttons = document.querySelectorAll(".option");
+
+    buttons.forEach(btn=>{
+
+        btn.classList.remove("correct");
+        btn.classList.remove("wrong");
+
+    });
+
+    let results = document.querySelectorAll(".result");
+
+    results.forEach(r=>{
+
+        r.innerHTML = "";
+
+    });
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
